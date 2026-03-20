@@ -1,0 +1,19 @@
+<div class="container mt-4">
+  <h1 class="mb-4 text-center">Detalle del usuario</h1>
+
+  @if (miUsuario(); as usuario) {
+    <div class="card shadow-sm p-4 mx-auto" style="max-width: 500px;">
+      <img [src]="usuario.image" [alt]="usuario.first_name" class="img-fluid rounded mb-3" />
+
+      <h2 class="text-center">{{ usuario.first_name }} {{ usuario.last_name }}</h2>
+      <p><strong>Email:</strong> {{ usuario.email }}</p>
+      <p><strong>ID:</strong> {{ usuario._id }}</p>
+
+      <div class="d-flex flex-column gap-2 mt-3">
+        <a routerLink="/home" class="btn btn-secondary">Volver al listado</a>
+        <a [routerLink]="['/updateuser', usuario._id]" class="btn btn-warning">Actualizar</a>
+        <button class="btn btn-danger" (click)="borrarUsuario()">Eliminar</button>
+      </div>
+    </div>
+  }
+</div>
